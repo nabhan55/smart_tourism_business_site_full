@@ -1,0 +1,340 @@
+:root{
+  --bg: #0b1220;
+  --card: rgba(255,255,255,0.06);
+  --text: #eaf0ff;
+  --muted: rgba(234,240,255,0.72);
+  --brand: #6ee7ff;
+  --brand2:#a78bfa;
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --danger:#fb7185;
+  --shadow: 0 18px 40px rgba(0,0,0,.35);
+  --radius: 18px;
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background-image:
+    var(--bgimg),
+    radial-gradient(900px 500px at 15% 10%, rgba(110,231,255,.16), transparent 60%),
+    radial-gradient(900px 500px at 85% 15%, rgba(167,139,250,.16), transparent 60%),
+    radial-gradient(900px 650px at 60% 90%, rgba(52,211,153,.12), transparent 55%),
+    linear-gradient(180deg, #070b14 0%, #0b1220 55%, #070b14 100%);
+  background-size: cover, auto, auto, auto, auto;
+  background-position: center center, 15% 10%, 85% 15%, 60% 90%, center;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed, scroll, scroll, scroll, scroll;
+  line-height:1.5;
+}
+
+a{color:inherit; text-decoration:none}
+.container{width:min(1100px, 92vw); margin:0 auto;}
+.nav{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(10px);
+  background: rgba(7,11,20,.65);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 0;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-weight:800; letter-spacing:.2px;
+}
+.logo{
+  width:34px;height:34px;border-radius:12px;
+  background: linear-gradient(135deg, rgba(110,231,255,1), rgba(167,139,250,1));
+  box-shadow: 0 10px 25px rgba(110,231,255,.18);
+}
+.menu{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+.menu a{
+  padding:8px 10px; border-radius:12px;
+  color:var(--muted);
+}
+.menu a.active, .menu a:hover{
+  color:var(--text);
+  background: rgba(255,255,255,.07);
+}
+
+.hero{padding:64px 0 28px;}
+.hero-grid{
+  display:grid; gap:22px;
+  grid-template-columns: 1.25fr .75fr;
+  align-items:stretch;
+}
+@media (max-width: 920px){
+  .hero-grid{grid-template-columns: 1fr; }
+}
+
+.kicker{
+  display:inline-flex; gap:8px; align-items:center;
+  padding:8px 12px; border-radius:999px;
+  background: rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.10);
+  color:var(--muted);
+  width:fit-content;
+}
+.dot{
+  width:9px;height:9px;border-radius:99px;
+  background: var(--ok);
+  box-shadow: 0 0 0 4px rgba(52,211,153,.14);
+}
+h1{font-size: clamp(34px, 4.2vw, 54px); line-height:1.05; margin:14px 0 10px;}
+.lead{color:var(--muted); font-size: 1.05rem; max-width: 62ch;}
+.cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;}
+.btn{
+  display:inline-flex; gap:10px; align-items:center; justify-content:center;
+  padding:12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color:var(--text);
+  box-shadow: var(--shadow);
+  cursor:pointer;
+}
+.btn.primary{
+  background: linear-gradient(135deg, rgba(110,231,255,.9), rgba(167,139,250,.9));
+  border: 1px solid rgba(255,255,255,.16);
+  color:#071022;
+  font-weight:800;
+}
+.btn.small{padding:9px 11px; border-radius: 12px; box-shadow:none}
+.btn:hover{transform: translateY(-1px); transition:.18s ease;}
+.card{
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero-side{padding:18px;}
+.stat-grid{
+  display:grid; gap:12px;
+  grid-template-columns: 1fr 1fr;
+}
+.stat{
+  padding:14px;
+}
+.stat .n{font-size: 1.6rem; font-weight:900}
+.stat .t{color:var(--muted); font-size:.95rem}
+.badge{
+  display:inline-flex; gap:8px; align-items:center;
+  padding:6px 10px; border-radius:999px;
+  background: rgba(110,231,255,.10);
+  border:1px solid rgba(110,231,255,.20);
+  color: rgba(234,240,255,.92);
+  font-size:.9rem;
+}
+
+.section{padding: 34px 0;}
+.section h2{margin:0 0 10px; font-size: clamp(22px, 2.4vw, 30px);}
+.section p{margin:0 0 14px; color:var(--muted);}
+.grid-3{
+  display:grid; gap:14px;
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 920px){
+  .grid-3{grid-template-columns: 1fr; }
+}
+.feature{padding:16px;}
+.icon{
+  width:42px;height:42px;border-radius:14px;
+  background: rgba(255,255,255,.08);
+  display:grid; place-items:center;
+  border:1px solid rgba(255,255,255,.10);
+  margin-bottom:12px;
+}
+.feature h3{margin:0 0 6px;}
+.feature p{margin:0; color:var(--muted);}
+
+.toolbar{
+  display:flex; gap:10px; flex-wrap:wrap;
+  align-items:center; justify-content:space-between;
+  margin: 10px 0 14px;
+}
+.input{
+  width:min(420px, 100%);
+  padding:11px 12px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color:var(--text);
+  outline:none;
+}
+.select{
+  padding:11px 12px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color:var(--text);
+  outline:none;
+}
+.table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+}
+.table th, .table td{
+  padding:12px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  text-align:left;
+  color:var(--muted);
+}
+.table th{color:rgba(234,240,255,.92); font-weight:700;}
+.table tr:hover td{background: rgba(255,255,255,.04); color:rgba(234,240,255,.90);}
+
+.footer{
+  padding: 28px 0 40px;
+  color: var(--muted);
+  border-top: 1px solid rgba(255,255,255,.08);
+  margin-top: 24px;
+}
+.footer a{color: rgba(234,240,255,.88)}
+.footer-grid{
+  display:grid; gap:16px;
+  grid-template-columns: 1.3fr .7fr .7fr;
+}
+@media (max-width: 920px){ .footer-grid{grid-template-columns:1fr;} }
+
+.notice{
+  padding:12px 14px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+  color: var(--muted);
+}
+
+.form{
+  display:grid; gap:12px;
+}
+textarea.input{min-height:120px; resize:vertical;}
+.split{
+  display:grid; gap:14px;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 920px){ .split{grid-template-columns:1fr;} }
+
+
+.brand-logo{width:34px;height:34px;border-radius:10px;object-fit:cover;box-shadow: 0 10px 25px rgba(0,0,0,.25)}
+.wa-float{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 99;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+.wa-dot{
+  width:14px;height:14px;border-radius:999px;
+  background: var(--ok);
+  box-shadow: 0 0 0 6px rgba(52,211,153,.18);
+}
+.wa-float strong{font-size:13px}
+@media (max-width: 520px){
+  .wa-float span{display:none;}
+}
+/* ===== FIX: select dropdown options readable (admin + site) ===== */
+select, option {
+  color: #0b1220 !important;
+  background: #ffffff !important;
+}
+select:focus {
+  outline: none;
+}
+
+/* In dark UI, the select itself can stay dark */
+.select, select {
+  background: rgba(255,255,255,.06) !important;
+  color: #eaf0ff !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+}
+
+/* But dropdown list (options) should be white with dark text */
+select option {
+  background: #ffffff !important;
+  color: #0b1220 !important;
+}
+/* ===== SMART SERVICES readability fix ===== */
+body[data-page="services"] .card,
+body[data-page="services"] .feature,
+body[data-page="services"] .notice{
+  background: rgba(8,12,20,0.88) !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.45);
+}
+
+body[data-page="services"] h1,
+body[data-page="services"] h2,
+body[data-page="services"] h3,
+body[data-page="services"] p,
+body[data-page="services"] li,
+body[data-page="services"] .muted{
+  color: rgba(234,240,255,0.95) !important;
+}
+/* ===== BOOKING PAGE readability fix ===== */
+body[data-page="booking"] .card,
+body[data-page="booking"] form.card,
+body[data-page="booking"] .notice{
+  background: rgba(8,12,20,0.90) !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+  backdrop-filter: blur(14px);
+}
+
+/* labels + text */
+body[data-page="booking"] label,
+body[data-page="booking"] h1,
+body[data-page="booking"] h2,
+body[data-page="booking"] h3,
+body[data-page="booking"] p,
+body[data-page="booking"] .muted{
+  color: rgba(234,240,255,0.95) !important;
+}
+
+/* inputs/select/textarea */
+body[data-page="booking"] .input,
+body[data-page="booking"] input,
+body[data-page="booking"] select,
+body[data-page="booking"] textarea{
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  color: rgba(234,240,255,0.98) !important;
+}
+
+/* placeholder color */
+body[data-page="booking"] input::placeholder,
+body[data-page="booking"] textarea::placeholder{
+  color: rgba(234,240,255,0.60) !important;
+}
+
+/* dropdown options (select open হলে) */
+body[data-page="booking"] option{
+  background: #0b1220;
+  color: #eaf0ff;
+}
+/* ==== FIX: Contact page textarea text not visible ==== */
+textarea.input, 
+input.input {
+  color: rgba(234,240,255,0.95) !important;
+  background: rgba(0,0,0,0.35) !important;
+}
+
+textarea.input::placeholder,
+input.input::placeholder {
+  color: rgba(234,240,255,0.55) !important;
+}
+
+/* cursor */
+textarea.input, input.input { caret-color: #ffffff; }
